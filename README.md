@@ -8,8 +8,7 @@
 
 Sobe is a research and educational anti-surveillance tool for Flipper Zero. It turns your device into an infrared camera detector using only internal hardware.
 
-> [!IMPORTANT]
-> **Aesthetic Note**: Designed to match the classic Flipper Zero orange-and-black aesthetic.
+
 
 ### 🚀 Core Features
 - **Passive Surveillance**: Scans for the 38kHz modulation typical in night-vision IR LEDs.
@@ -42,8 +41,6 @@ To understand the logic and verify the app:
 
 Sobe, Flipper Zero için geliştirilmiş bir araştırma ve eğitim amaçlı anti-gözetleme aracıdır. Cihazınızı, sadece dahili donanım kullanarak gizli bir kızılötesi kamera dedektörüne dönüştürür.
 
-> [!NOTE]
-> **Tasarım**: Uygulama Flipper Zero'nun ikonik turuncu-siyah estetiğine sadık kalınarak dökümante edilmiştir.
 
 ### 🚀 Temel Özellikler
 - **Pasif Gözetleme**: Gece görüş kameralarında yaygın olan 38kHz modülasyonu tarar.
