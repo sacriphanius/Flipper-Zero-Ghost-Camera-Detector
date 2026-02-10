@@ -1,0 +1,13 @@
+App(
+    appid="sobe",
+    name="Sobe",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="sobe_app",
+    stack_size=2 * 1024,
+    fap_category="Tools",
+    fap_icon="sobe.png",
+    fap_description="IR Ghost Detector - Anti-surveillance tool for detecting hidden IR cameras.",
+    fap_author="Antigravity",
+    fap_weburl="https://github.com/sacriphanius/sobe",
+    fap_version="1.0",
+)
