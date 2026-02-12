@@ -1,4 +1,4 @@
-# 🎯 Sobe
+# 🎯 Sobe - Advanced IR Camera Detector
 
 [English](#english) | [Türkçe](#türkçe)
 
@@ -6,31 +6,64 @@
 
 ## English
 
-Sobe is a research and educational anti-surveillance tool for Flipper Zero. It turns your device into an infrared camera detector using only internal hardware.
-
-
+Sobe is a research and educational anti-surveillance tool for Flipper Zero. It turns your device into a professional-grade infrared camera detector with advanced hardware configuration options.
 
 ### 🚀 Core Features
-- **Passive Surveillance**: Scans for the 38kHz modulation typical in night-vision IR LEDs.
-- **Active Reflection Sweep**: Sends varied IR pulses to detect lens "backscatter" (reflections).
-- **Probability Scoring**: A heuristic-based 0-100% score for potential camera presence.
-- **Directional Scanning**: Use physical rotation to find the exact signal peak.
+- **Passive Surveillance**: Scans for 38kHz modulation typical in night-vision IR LEDs
+- **Active Reflection Sweep**: Sends IR pulses to detect lens "backscatter" (reflections)
+- **Hardware Selection**: Choose between Internal Loop, External TX (Torch), or External RX (Sensor) modes
+- **Peak Hold**: Captures and displays transient reflection spikes for easier detection
+- **High-Speed Scanning**: 40Hz scan rate with 100ms response time for real-time feedback
+- **Probability Scoring**: Heuristic-based 0-100% confidence score for camera presence
 
 ### 🛠 How to Use
-1. **Initialize**: Walk into the room and let the `Ambient` level stabilize. This represents background IR noise.
-2. **Scanning**: Move the Flipper slowly. The `Probability` score indicates 38kHz signal matches (typical for IR cameras).
-3. **Active Mode**: Press **OK** to start the IR sweep. Point at suspected objects.
-4. **Pinpoint**: If a spike occurs, hold the Flipper still. The `Reflect` level will peak when aimed at a reflective lens during an active sweep.
+
+#### Basic Operation
+1. **Launch**: Start the app. Wait for the splash screen to disappear
+2. **Passive Mode**: The app starts in Passive Mode, monitoring ambient IR noise
+3. **Active Sweep**: Press **OK** to open the Hardware Selection menu
+
+#### Hardware Selection (Active Sweep)
+When you press **OK** in Passive Mode, a popup appears with three options:
+
+- **← Internal Loop** (Default - Safe Mode)
+  - Uses Flipper's internal TX and RX in time-division mode
+  - TX → Wait → RX → Repeat
+  - No external hardware required
+  - Scan rate: ~40Hz
+
+- **↑ Ext TX (Torch Mode)**
+  - You provide an external IR torch/flashlight (850nm recommended)
+  - Flipper only listens (continuous RX)
+  - Eliminates blind spots during transmission
+  - Best for: Sweeping large areas with a handheld IR torch
+
+- **↓ Ext RX (Sensor Mode)**
+  - Flipper transmits continuously (internal TX)
+  - External IR receiver connected to PA7 pin
+  - Enables true simultaneous TX/RX
+  - Best for: Advanced users with external IR sensors
+
+#### Reading the Display
+- **Ambient**: Background IR noise level (0-100%)
+- **Reflect**: Reflection strength in Active Mode (0-100%)
+- **Probability**: Detection confidence (0-100%)
+- **Peak Indicator**: Small line on Reflect bar showing the highest recent signal
 
 ### 🔍 Testing Without a Camera
-To understand the logic and verify the app:
-- [x] Analyze current implementation of ambient and reflect detection <!-- id: 0 -->
-- [x] Fix logic bugs in `analysis.c` or related files <!-- id: 2 -->
-- [x] Review README.md for inaccuracies <!-- id: 1 -->
-- [ ] Verify the fix with the user <!-- id: 3 -->
-- **Remote Controls**: Point any TV/AC remote at the Flipper and press a button. The `Probability` will jump because remotes use similar 38kHz modulation.
-- **Mirrors**: In Active Mode, point the Flipper at a mirror. You will see a high `Reflect` spike, simulating how a glass lens reflects IR light.
-- **Darkness vs Light**: Test in a pitch-black room vs sunlight to see how IR noise affects the `Ambient` baseline.
+- **Remote Controls**: Point any TV/AC remote at Flipper and press a button. `Probability` will spike (38kHz modulation)
+- **Mirrors**: In Active Mode, point at a mirror. High `Reflect` spike simulates lens reflection
+- **Darkness vs Light**: Test in different lighting to see how IR noise affects `Ambient` baseline
+
+### 📡 External Hardware Recommendations
+- **External TX (Torch)**: 850nm IR flashlight (940nm works but less optimal)
+- **External RX (Sensor)**: TSOP38238 or similar 38kHz IR receiver module connected to Flipper's PA7 pin
+
+### 🎯 Detection Tips
+1. Move slowly in Active Mode to avoid missing transient reflections
+2. Watch the Peak Hold indicator - it remembers brief spikes
+3. Use External TX mode for large room sweeps
+4. Internal Loop mode is safest and requires no extra hardware
 
 > [!WARNING]
 > For **educational use only**. Results may vary based on environmental IR noise and camera hardware.
@@ -39,39 +72,91 @@ To understand the logic and verify the app:
 
 ## Türkçe
 
-Sobe, Flipper Zero için geliştirilmiş bir araştırma ve eğitim amaçlı anti-gözetleme aracıdır. Cihazınızı, sadece dahili donanım kullanarak gizli bir kızılötesi kamera dedektörüne dönüştürür.
-
+Sobe, Flipper Zero için geliştirilmiş profesyonel seviye bir kızılötesi kamera dedektörüdür. Gelişmiş donanım yapılandırma seçenekleri sunar.
 
 ### 🚀 Temel Özellikler
-- **Pasif Gözetleme**: Gece görüş kameralarında yaygın olan 38kHz modülasyonu tarar.
-- **Aktif Yansıma Taraması**: Mercek yansımalarını (backscatter) tespit etmek için IR darbeleri yayar.
-- **Olasılık Puanlama**: Sezgisel algoritmalarla %0-100 arası kamera tespit güven skoru.
-- **Yönsel Tarama**: Cihazı döndürerek sinyal kaynağının en güçlü olduğu noktayı bulma.
+- **Pasif Gözetleme**: Gece görüş kameralarında yaygın 38kHz modülasyonu tarar
+- **Aktif Yansıma Taraması**: Mercek yansımalarını tespit için IR darbeleri yayar
+- **Donanım Seçimi**: Internal Loop, External TX (Fener), veya External RX (Sensör) modları
+- **Zirve Tutma**: Geçici yansıma sıçramalarını yakalar ve gösterir
+- **Yüksek Hızlı Tarama**: Gerçek zamanlı geri bildirim için 40Hz tarama hızı ve 100ms tepki süresi
+- **Olasılık Puanlama**: %0-100 arası kamera tespit güven skoru
 
 ### 🛠 Nasıl Kullanılır?
-1. **Başlangıç**: Odaya girin ve `Ambient` (Ortam) seviyesinin stabilize olmasını bekleyin. Bu, arka plan IR gürültüsünü temsil eder.
-2. **Tarama**: Flipper'ı yavaşça döndürün. `Probability` (Olasılık) skoru, IR kameralar için tipik olan 38kHz sinyal eşleşmelerini gösterir.
-3. **Aktif Mod**: Aktif Taramayı başlatmak için **OK** tuşuna basın. Şüpheli nesnelere doğrultun.
-4. **Tespit**: Bir sıçrama olursa, Flipper'ı sabit tutun. Aktif tarama sırasında bir merceğe odaklandığında `Reflect` (Yansıma) seviyesi tepe yapacaktır.
 
-### 🔍 Kamerasız Ortamda Test Etme
-Çalışma mantığını kavramak ve uygulamayı doğrulamak için:
-- **Uzaktan Kumandalar**: Herhangi bir TV/Klima kumandasını Flipper'a doğrultun ve bir tuşa basın. Kumandalar 38kHz modülasyon kullandığı için `Probability` skoru yükselecektir.
-- **Aynalar**: Aktif Moddayken Flipper'ı bir aynaya doğrultun. Bir merceğin IR ışığını nasıl yansıttığını simüle eden yüksek bir `Reflect` sıçraması göreceksiniz.
-- **Karanlık vs Işık**: Ortamdaki IR gürültüsünün `Ambient` (Ortam) temel hattını nasıl etkilediğini görmek için tamamen karanlık bir oda ile güneş ışığı altında farkı test edin.
+#### Temel Kullanım
+1. **Başlatma**: Uygulamayı açın. Açılış ekranının kaybolmasını bekleyin
+2. **Pasif Mod**: Uygulama Pasif Modda başlar, ortam IR gürültüsünü izler
+3. **Aktif Tarama**: Donanım Seçim menüsünü açmak için **OK** tuşuna basın
+
+#### Donanım Seçimi (Aktif Tarama)
+Pasif Moddayken **OK** tuşuna bastığınızda üç seçenekli bir popup açılır:
+
+- **← Internal Loop** (Varsayılan - Güvenli Mod)
+  - Flipper'ın dahili TX ve RX'ini zaman bölmeli modda kullanır
+  - TX → Bekle → RX → Tekrarla
+  - Harici donanım gerektirmez
+  - Tarama hızı: ~40Hz
+
+- **↑ Ext TX (Fener Modu)**
+  - Siz harici bir IR fener/ışık sağlarsınız (850nm önerilir)
+  - Flipper sadece dinler (sürekli RX)
+  - İletim sırasındaki kör noktaları ortadan kaldırır
+  - En iyi kullanım: Elle tutulan IR fenerle geniş alanları tarama
+
+- **↓ Ext RX (Sensör Modu)**
+  - Flipper sürekli iletim yapar (dahili TX)
+  - PA7 pinine bağlı harici IR alıcı
+  - Gerçek eş zamanlı TX/RX sağlar
+  - En iyi kullanım: Harici IR sensörlü ileri seviye kullanıcılar
+
+#### Ekranı Okuma
+- **Ambient**: Arka plan IR gürültü seviyesi (%0-100)
+- **Reflect**: Aktif Moddaki yansıma gücü (%0-100)
+- **Probability**: Tespit güven skoru (%0-100)
+- **Zirve Göstergesi**: Reflect çubuğundaki küçük çizgi, en yüksek son sinyali gösterir
+
+### 🔍 Kamerasız Test
+- **Uzaktan Kumandalar**: Herhangi bir kumandayı Flipper'a doğrultup tuşa basın. `Probability` sıçrar (38kHz modülasyon)
+- **Aynalar**: Aktif Modda aynaya doğrultun. Yüksek `Reflect` sıçraması mercek yansımasını simüle eder
+- **Karanlık vs Işık**: Farklı ışıklarda test ederek IR gürültüsünün `Ambient` seviyesini nasıl etkilediğini görün
+
+### 📡 Harici Donanım Önerileri
+- **Harici TX (Fener)**: 850nm IR el feneri (940nm çalışır ama daha az optimal)
+- **Harici RX (Sensör)**: Flipper'ın PA7 pinine bağlı TSOP38238 veya benzeri 38kHz IR alıcı modül
+
+### 🎯 Tespit İpuçları
+1. Aktif Modda yavaş hareket edin, geçici yansımaları kaçırmayın
+2. Zirve Tutma göstergesini izleyin - kısa sıçramaları hatırlar
+3. Geniş oda taramaları için Harici TX modunu kullanın
+4. Internal Loop modu en güvenlidir ve ekstra donanım gerektirmez
 
 > [!CAUTION]
 > **Sadece eğitim amaçlıdır**. Çevresel IR gürültüsüne ve kamera donanımına bağlı olarak sonuçlar değişkenlik gösterebilir.
 
 ---
 
-### 🏗 Mimari Şema
+### 🏗 Architecture
 
 ```mermaid
 graph TD
     A[Sobe Core] --> B[IR Worker Thread]
     A --> C[Analysis Thread]
-    B -- Ham Sinyallar --> C
-    C -- Olasılık Verisi --> D[Kullanıcı Arayüzü]
-    D -- Aktif Tarama Komutu --> B
+    B -- Raw Signals --> C
+    C -- Probability Data --> D[User Interface]
+    D -- Active Sweep Command --> B
+    D -- HW Config Selection --> B
 ```
+
+### 📊 Technical Specifications
+- **Scan Rate**: 40Hz (Internal Loop), Continuous (External modes)
+- **Response Time**: 100ms analysis window
+- **Peak Hold Decay**: 2 units per 100ms
+- **TX Pulse Width**: 10ms @ 38kHz
+- **Supported Wavelengths**: 850nm (optimal), 940nm (compatible)
+
+---
+
+**Author**: sacriphanius  
+**License**: Educational Use Only  
+**Version**: 2.0
